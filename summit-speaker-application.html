@@ -605,20 +605,6 @@
       </div>
     </div>
 
-    <!-- Supporting Documents -->
-    <div class="section">
-      <div class="section-label">Headshot</div>
-      <div class="field">
-        <label>Headshot (optional)</label>
-        <div class="upload-zone" id="uploadZone">
-          <input type="file" id="resumeFile" name="headshot" accept=".jpg,.jpeg,.png">
-          <div class="upload-icon">📄</div>
-          <p><strong>Click to upload</strong> or drag &amp; drop<br>JPG or PNG — max 5 MB</p>
-          <div class="file-name" id="fileName"></div>
-        </div>
-      </div>
-    </div>
-
     <!-- Consent -->
     <div class="section">
       <div class="section-label">Agreement</div>
@@ -709,21 +695,6 @@
     if (!el || !cnt) return;
     const max = el.maxLength;
     el.addEventListener('input', () => { cnt.textContent = el.value.length + ' / ' + max; });
-  });
-
-  // Upload
-  const uploadZone = document.getElementById('uploadZone');
-  const fileInput  = document.getElementById('resumeFile');
-  const fileName   = document.getElementById('fileName');
-  fileInput.addEventListener('change', () => {
-    if (fileInput.files[0]) { fileName.textContent = '✓ ' + fileInput.files[0].name; fileName.style.display = 'block'; }
-  });
-  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag'); });
-  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag'));
-  uploadZone.addEventListener('drop', e => {
-    e.preventDefault(); uploadZone.classList.remove('drag');
-    const f = e.dataTransfer.files[0];
-    if (f) { fileInput.files = e.dataTransfer.files; fileName.textContent = '✓ ' + f.name; fileName.style.display = 'block'; }
   });
 
   // Validation
