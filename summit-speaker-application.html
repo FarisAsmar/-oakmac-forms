@@ -506,24 +506,6 @@
         <label>Co-Presenters or Panelists</label>
         <textarea id="coPresenters" name="coPresenters" placeholder="If applicable, list name, title, phone number, and email for each. Leave blank if you will be presenting solo."></textarea>
       </div>
-      <div class="field">
-        <label>Preferred Presentation Format <span class="req">*</span></label>
-        <div class="radio-group">
-          <div class="radio-item">
-            <input type="radio" name="format" id="formatInPerson" value="In Person">
-            <label for="formatInPerson"><span class="radio-dot"></span> In Person</label>
-          </div>
-          <div class="radio-item">
-            <input type="radio" name="format" id="formatVirtual" value="Virtual">
-            <label for="formatVirtual"><span class="radio-dot"></span> Virtual</label>
-          </div>
-          <div class="radio-item">
-            <input type="radio" name="format" id="formatEither" value="Either / No Preference">
-            <label for="formatEither"><span class="radio-dot"></span> Either / No Preference</label>
-          </div>
-        </div>
-        <span class="err-msg" id="err-format">Please select a presentation format.</span>
-      </div>
     </div>
 
     <!-- Topic & Audience -->
@@ -625,13 +607,13 @@
 
     <!-- Supporting Documents -->
     <div class="section">
-      <div class="section-label">Supporting Documents</div>
+      <div class="section-label">Headshot</div>
       <div class="field">
-        <label>Headshot or Résumé / CV (optional)</label>
+        <label>Headshot (optional)</label>
         <div class="upload-zone" id="uploadZone">
-          <input type="file" id="resumeFile" name="resume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+          <input type="file" id="resumeFile" name="headshot" accept=".jpg,.jpeg,.png">
           <div class="upload-icon">📄</div>
-          <p><strong>Click to upload</strong> or drag &amp; drop<br>PDF, DOC, DOCX, JPG, PNG — max 5 MB</p>
+          <p><strong>Click to upload</strong> or drag &amp; drop<br>JPG or PNG — max 5 MB</p>
           <div class="file-name" id="fileName"></div>
         </div>
       </div>
@@ -783,8 +765,6 @@
     const priorOk = !!document.querySelector('input[name="prior"]:checked');
     showErr('prior', !priorOk); if (!priorOk) valid = false;
 
-    const formatOk = !!document.querySelector('input[name="format"]:checked');
-    showErr('format', !formatOk); if (!formatOk) valid = false;
 
     const availOk = !!document.querySelector('input[name="available"]:checked');
     showErr('available', !availOk); if (!availOk) valid = false;
